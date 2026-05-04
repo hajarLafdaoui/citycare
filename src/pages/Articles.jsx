@@ -4,30 +4,30 @@ import { BookOpen, ArrowRight, Trash2, Lightbulb, Droplets } from 'lucide-react'
 const ARTICLES = [
   {
     id: 1,
-    title: 'Keep Our Streets Clean',
-    desc: 'Why littering hurts the community and how to dispose of waste properly in our city.',
+    title: 'Gardons nos rues propres',
+    desc: 'Pourquoi les déchets nuisent à la communauté et comment s\'en débarrasser correctement dans notre ville.',
     icon: Trash2,
-    date: 'May 10, 2026',
-    category: 'Environment',
-    content: 'Keeping our streets clean is more than just about aesthetics; it is about health, safety, and community pride. Litter can clog drains, attract pests, and pollute our local waterways. Small actions like carrying your trash until you find a bin make a huge difference.'
+    date: '10 Mai 2026',
+    category: 'Environnement',
+    content: 'Garder nos rues propres est plus qu\'une simple question d\'esthétique ; c\'est une question de santé, de sécurité et de fierté communautaire.'
   },
   {
     id: 2,
-    title: 'Safety First: Lighting Matters',
-    desc: 'Reporting broken streetlights for a safer neighborhood and better visibility at night.',
+    title: 'La sécurité d\'abord : L\'éclairage',
+    desc: 'Signaler les lampadaires en panne pour un quartier plus sûr et une meilleure visibilité nocturne.',
     icon: Lightbulb,
-    date: 'May 08, 2026',
-    category: 'Safety',
-    content: 'Well-lit streets are proven to reduce crime and improve road safety for both pedestrians and drivers. If you spot a flickering or broken lamp, reporting it through CityCare helps authorities fix it faster, keeping our nights safer for everyone.'
+    date: '08 Mai 2026',
+    category: 'Sécurité',
+    content: 'Des rues bien éclairées réduisent prouvé le crime et améliorent la sécurité routière pour tous.'
   },
   {
     id: 3,
-    title: 'Water is Life: Spotting Leaks',
-    desc: 'Identifying and reporting water leaks to save our precious resources and prevent damage.',
+    title: 'L\'eau est précieuse : Repérer les fuites',
+    desc: 'Identifier et signaler les fuites d\'eau pour préserver nos ressources et prévenir les dommages.',
     icon: Droplets,
-    date: 'May 05, 2026',
-    category: 'Resources',
-    content: 'In our region, every drop counts. Underground leaks can cause significant damage to roads and buildings if left unaddressed. By reporting damp spots or unusual water flows, you help conserve our most vital resource.'
+    date: '05 Mai 2026',
+    category: 'Ressources',
+    content: 'Dans notre région, chaque goutte compte. Signaler les fuites aide à préserver notre ressource la plus vitale.'
   }
 ];
 
@@ -36,11 +36,11 @@ const Articles = () => (
     <div className="container">
       <div className="section-header-center">
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: 'var(--accent)', fontWeight: 700, marginBottom: '1rem', textTransform: 'uppercase', fontSize: '0.8rem', letterSpacing: '0.1em' }}>
-          <BookOpen size={16} /> Knowledge Hub
+          <BookOpen size={16} /> Centre de Connaissances
         </div>
-        <h1 className="section-title">Community Articles</h1>
+        <h1 className="section-title">Articles Communautaires</h1>
         <p className="text-muted" style={{ maxWidth: 600, margin: '0 auto' }}>
-          Educational resources and guides on how we can all contribute to a better, cleaner, and safer city together.
+          Ressources éducatives et guides sur la façon dont nous pouvons tous contribuer à une ville meilleure, plus propre et plus sûre ensemble.
         </p>
       </div>
 
@@ -56,7 +56,7 @@ const Articles = () => (
             <div style={{ marginTop: 'auto', paddingTop: '1.5rem', borderTop: '1px solid rgba(0,0,0,0.05)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
               <span className="text-sm text-muted">{article.date}</span>
               <button style={{ background: 'none', border: 'none', color: 'var(--text-main)', fontWeight: 700, fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '0.4rem', cursor: 'pointer' }}>
-                Read More <ArrowRight size={14} />
+                Lire Plus <ArrowRight size={14} />
               </button>
             </div>
           </div>

@@ -1,30 +1,30 @@
 /* ─────────────────────────────────────────
-   CityCare — Mock / Demo Data (Morocco)
+   CityCare — Données Démo (Maroc)
    ───────────────────────────────────────── */
 
 export const initialReports = [
   {
     id: 'CITY001',
-    category: 'Trash',
+    category: 'Déchets',
     location: 'Boulevard de la Corniche, Casablanca',
-    status: 'pending',
+    status: 'en attente',
     date: '2026-05-01',
-    description: 'Overflowing bins near the lighthouse area. Pavement needs urgent cleaning.',
+    description: 'Bacs débordants près du phare. Le trottoir nécessite un nettoyage urgent.',
   },
   {
     id: 'CITY002',
-    category: 'Lighting',
+    category: 'Éclairage',
     location: 'Quartier Maârif, Casablanca',
-    status: 'in progress',
+    status: 'en cours',
     date: '2026-05-02',
-    description: 'Street lamps not working on Rue Taha Hussein. Multiple blocks are dark.',
+    description: 'Lampadaires en panne sur la rue Taha Hussein. Plusieurs blocs sont dans le noir.',
   },
   {
     id: 'CITY003',
-    category: 'Roads',
+    category: 'Voirie',
     location: 'Boulevard Mohammed V, Casablanca',
-    status: 'resolved',
+    status: 'résolu',
     date: '2026-04-30',
-    description: 'Significant pothole fixed near the historic tram station.',
+    description: 'Nid-de-poule important réparé près de l\'ancienne station de tramway.',
   },
 ];

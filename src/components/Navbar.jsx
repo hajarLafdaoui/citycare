@@ -3,9 +3,10 @@ import { Link, useLocation } from 'react-router-dom';
 import { MapPin } from 'lucide-react';
 
 const navItems = [
-  { name: 'Map',     path: '/map' },
-  { name: 'Reports', path: '/track' },
-  { name: 'About',   path: '/about' },
+  { name: 'Carte',      path: '/map' },
+  { name: 'Suivi',      path: '/track' },
+  { name: 'À Propos',   path: '/about' },
+  { name: 'Conseils',   path: '/articles' },
 ];
 
 const Navbar = ({ onOpenReport }) => {
@@ -46,10 +47,10 @@ const Navbar = ({ onOpenReport }) => {
             onClick={() => { onOpenReport(); handleNav(); }}
             id="nav-report-btn"
           >
-            Report
+            Signaler
           </button>
 
-          {/* Mobile hamburger - placed inside nav-right or next to it */}
+          {/* Mobile hamburger */}
           <button
             className={`nav-toggle ${open ? 'open' : ''}`}
             onClick={() => setOpen(o => !o)}

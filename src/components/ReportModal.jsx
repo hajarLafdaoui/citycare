@@ -1,14 +1,14 @@
 import React, { useState, useRef } from 'react';
 import { X, Camera, MapPin, CheckCircle } from 'lucide-react';
 
-const CATEGORIES = ['Trash', 'Roads', 'Lighting', 'Water', 'Other'];
+const CATEGORIES = ['Déchets', 'Voirie', 'Éclairage', 'Eau', 'Autre'];
 
 const initialForm = {
   description: '',
   location: '',
   email: '',
   phone: '',
-  category: 'Trash',
+  category: 'Déchets',
   photo: null,
   photoPreview: null,
 };
@@ -41,7 +41,7 @@ const ReportModal = ({ isOpen, onClose, onSubmit }) => {
     if (!navigator.geolocation) return;
     navigator.geolocation.getCurrentPosition(
       pos => setForm(f => ({ ...f, location: `${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)}` })),
-      () => setForm(f => ({ ...f, location: 'Location unavailable' }))
+      () => setForm(f => ({ ...f, location: 'Position non disponible' }))
     );
   };
 
@@ -56,11 +56,11 @@ const ReportModal = ({ isOpen, onClose, onSubmit }) => {
         category: form.category,
         location: form.location,
         description: form.description,
-        status: 'pending',
+        status: 'en attente',
         date: new Date().toISOString().split('T')[0],
       });
       const saved = JSON.parse(localStorage.getItem('citycare_reports') || '[]');
-      saved.unshift({ id, category: form.category, location: form.location, description: form.description, status: 'pending', date: new Date().toISOString().split('T')[0] });
+      saved.unshift({ id, category: form.category, location: form.location, description: form.description, status: 'en attente', date: new Date().toISOString().split('T')[0] });
       localStorage.setItem('citycare_reports', JSON.stringify(saved));
       setSubmitting(false);
       setSubmitted(true);
@@ -76,7 +76,7 @@ const ReportModal = ({ isOpen, onClose, onSubmit }) => {
   return (
     <div className="modal-overlay" onClick={e => e.target === e.currentTarget && handleClose()}>
       <div className="modal-content" style={{ padding: '3rem' }}>
-        <button className="close-btn" onClick={handleClose} aria-label="Close" style={{ top: '1.5rem', right: '1.5rem' }}>
+        <button className="close-btn" onClick={handleClose} aria-label="Fermer" style={{ top: '1.5rem', right: '1.5rem' }}>
           <X size={20} />
         </button>
 
@@ -85,31 +85,31 @@ const ReportModal = ({ isOpen, onClose, onSubmit }) => {
             <div style={{ width:80, height:80, background:'rgba(34,197,94,0.1)', borderRadius:'50%', display:'flex', alignItems:'center', justifyContent:'center', margin:'0 auto 2rem' }}>
               <CheckCircle size={40} color="#22c55e" />
             </div>
-            <h2 style={{ fontSize: '2rem', marginBottom: '0.75rem' }}>Success!</h2>
-            <p className="text-muted mb-8" style={{ fontSize: '1.1rem' }}>Your report has been successfully submitted to the authorities.</p>
+            <h2 style={{ fontSize: '2rem', marginBottom: '0.75rem' }}>Succès !</h2>
+            <p className="text-muted mb-8" style={{ fontSize: '1.1rem' }}>Votre signalement a été envoyé avec succès aux autorités.</p>
             
             <div style={{ background:'var(--bg-primary)', borderRadius:16, padding:'2rem', marginBottom:'2rem', border: '1px solid rgba(0,0,0,0.05)' }}>
-              <p className="text-sm text-muted mb-2 uppercase letter-spacing-1">Reference Number</p>
+              <p className="text-sm text-muted mb-2 uppercase letter-spacing-1">Numéro de Référence</p>
               <p style={{ fontSize:'2.25rem', fontWeight:800, color:'var(--text-main)', letterSpacing:3 }}>#{refId}</p>
             </div>
             
-            <button className="btn btn-lg w-full" onClick={handleClose}>Back to Platform</button>
+            <button className="btn btn-lg w-full" onClick={handleClose}>Retour à la plateforme</button>
           </div>
         ) : (
           <>
-            <h2 style={{ fontSize: '2rem', marginBottom:'0.5rem' }}>Report an Issue</h2>
-            <p className="text-muted mb-10" style={{ fontSize: '1.05rem' }}>Fill in the details below to help us improve our city.</p>
+            <h2 style={{ fontSize: '2rem', marginBottom:'0.5rem' }}>Signaler un Problème</h2>
+            <p className="text-muted mb-10" style={{ fontSize: '1.05rem' }}>Remplissez les détails ci-dessous pour nous aider à améliorer notre ville.</p>
 
             <form onSubmit={handleSubmit}>
               <div className="form-group">
-                <label style={{ fontWeight: 700 }}>Add a Photo</label>
+                <label style={{ fontWeight: 700 }}>Ajouter une Photo</label>
                 <div className="upload-zone" onClick={() => fileRef.current.click()} style={{ minHeight: '160px', border: '2px dashed var(--bg-secondary)', borderRadius: '12px' }}>
                   {form.photoPreview
-                    ? <img src={form.photoPreview} alt="Preview" className="upload-preview" style={{ maxHeight: '200px', borderRadius: '8px' }} />
+                    ? <img src={form.photoPreview} alt="Aperçu" className="upload-preview" style={{ maxHeight: '200px', borderRadius: '8px' }} />
                     : <div style={{ textAlign: 'center' }}>
                         <Camera size={32} color="var(--text-muted)" style={{ margin:'0 auto 1rem' }} />
-                        <p className="text-sm font-bold">Upload a photo to help us see the problem</p>
-                        <p className="text-sm text-muted">Supports JPG, PNG up to 5MB</p>
+                        <p className="text-sm font-bold">Téléchargez une photo pour illustrer le problème</p>
+                        <p className="text-sm text-muted">Supports JPG, PNG jusqu'à 5 Mo</p>
                       </div>
                   }
                 </div>
@@ -118,30 +118,30 @@ const ReportModal = ({ isOpen, onClose, onSubmit }) => {
 
               <div className="grid grid-2" style={{ gap: '1.5rem' }}>
                 <div className="form-group">
-                  <label htmlFor="modal-category" style={{ fontWeight: 700 }}>Category</label>
+                  <label htmlFor="modal-category" style={{ fontWeight: 700 }}>Catégorie</label>
                   <select id="modal-category" className="form-control" name="category" value={form.category} onChange={change} required style={{ height: '52px' }}>
                     {CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
                   </select>
                 </div>
 
                 <div className="form-group">
-                  <label htmlFor="modal-email" style={{ fontWeight: 700 }}>Your Email</label>
-                  <input id="modal-email" type="email" className="form-control" placeholder="For status updates" name="email" value={form.email} onChange={change} required style={{ height: '52px' }} />
+                  <label htmlFor="modal-email" style={{ fontWeight: 700 }}>Votre Email</label>
+                  <input id="modal-email" type="email" className="form-control" placeholder="Pour les mises à jour" name="email" value={form.email} onChange={change} required style={{ height: '52px' }} />
                 </div>
               </div>
 
               <div className="form-group">
-                <label htmlFor="modal-location" style={{ fontWeight: 700 }}>Location</label>
+                <label htmlFor="modal-location" style={{ fontWeight: 700 }}>Lieu</label>
                 <div className="flex gap-2">
                   <input
                     id="modal-location"
                     type="text" className="form-control"
-                    placeholder="Enter street address"
+                    placeholder="Entrez l'adresse de la rue"
                     name="location" value={form.location}
                     onChange={change} required
                     style={{ height: '52px' }}
                   />
-                  <button type="button" className="btn btn-secondary" title="Use GPS" style={{ flexShrink:0, width: '52px', padding: 0 }} onClick={handleLocation}>
+                  <button type="button" className="btn btn-secondary" title="Utiliser le GPS" style={{ flexShrink:0, width: '52px', padding: 0 }} onClick={handleLocation}>
                     <MapPin size={20} />
                   </button>
                 </div>
@@ -151,7 +151,7 @@ const ReportModal = ({ isOpen, onClose, onSubmit }) => {
                 <label htmlFor="modal-desc" style={{ fontWeight: 700 }}>Description</label>
                 <textarea
                   id="modal-desc" className="form-control"
-                  rows={4} placeholder="Describe the issue in detail..."
+                  rows={4} placeholder="Décrivez le problème en détail..."
                   name="description" value={form.description}
                   onChange={change} required
                   style={{ padding: '1rem' }}
@@ -159,7 +159,7 @@ const ReportModal = ({ isOpen, onClose, onSubmit }) => {
               </div>
 
               <button type="submit" className="btn btn-lg w-full" style={{ marginTop:'1.5rem' }} disabled={submitting}>
-                {submitting ? 'Submitting Report...' : 'Submit Report'}
+                {submitting ? 'Envoi en cours...' : 'Envoyer le Signalement'}
               </button>
             </form>
           </>

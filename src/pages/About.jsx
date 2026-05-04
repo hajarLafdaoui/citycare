@@ -2,10 +2,10 @@ import React from 'react';
 import { Target, Users, BarChart2, CheckCircle, Camera, MapPin } from 'lucide-react';
 
 const TEAM = [
-  { initials:'JD', name:'Jane Doe',    role:'Project Lead & Founder' },
-  { initials:'MR', name:'Mark Rivera', role:'Urban Data Analyst' },
-  { initials:'AL', name:'Amy Lin',     role:'UX & Community Manager' },
-  { initials:'TS', name:'Tom Sauer',   role:'City Infrastructure Expert' },
+  { initials:'JD', name:'Jane Doe',    role:'Responsable de Projet & Fondatrice' },
+  { initials:'MR', name:'Mark Rivera', role:'Analyste de Données Urbaines' },
+  { initials:'AL', name:'Amy Lin',     role:'Responsable UX & Communauté' },
+  { initials:'TS', name:'Tom Sauer',   role:'Expert en Infrastructure Urbaine' },
 ];
 
 const About = () => (
@@ -13,10 +13,10 @@ const About = () => (
     {/* ── Hero ── */}
     <section className="section" style={{ background: 'var(--bg-secondary)', padding: '6rem 0' }}>
       <div className="container text-center" style={{ maxWidth: 700 }}>
-        <h1 className="section-title" style={{ fontSize: '3rem' }}>About CityCare</h1>
+        <h1 className="section-title" style={{ fontSize: '3rem' }}>À Propos de CityCare</h1>
         <p className="text-muted" style={{ fontSize: '1.2rem', lineHeight: 1.7 }}>
-          Empowering citizens to build cleaner, safer, and more vibrant communities
-          through direct communication with city authorities.
+          Donner aux citoyens les moyens de construire des communautés plus propres, plus sûres et plus dynamiques
+          grâce à une communication directe avec les autorités de la ville.
         </p>
       </div>
     </section>
@@ -24,14 +24,14 @@ const About = () => (
     {/* ── Core Values ── */}
     <section className="section container">
       <div className="section-header-center">
-        <h2 className="section-title">Our Core Values</h2>
-        <p className="text-muted">What drives everything we do at CityCare.</p>
+        <h2 className="section-title">Nos Valeurs Fondamentales</h2>
+        <p className="text-muted">Ce qui motive tout ce que nous faisons chez CityCare.</p>
       </div>
       <div className="grid grid-3">
         {[
-          { Icon:Target,   title:'Our Mission',     desc:'To bridge the gap between citizens and local government by making civic reporting simple, transparent, and effective.' },
-          { Icon:Users,    title:'Community First', desc:'Those who live in a city know it best. CityCare gives every resident a voice to improve their own neighbourhood.' },
-          { Icon:BarChart2,title:'Data-Driven',     desc:'By mapping and categorising reports, we help authorities prioritise maintenance and allocate resources efficiently.' },
+          { Icon:Target,   title:'Notre Mission',   desc:'Combler le fossé entre les citoyens et le gouvernement local en rendant le signalement civique simple, transparent et efficace.' },
+          { Icon:Users,    title:'La Communauté d\'Abord', desc:'Ceux qui vivent dans une ville la connaissent le mieux. CityCare donne à chaque résident une voix pour améliorer son quartier.' },
+          { Icon:BarChart2,title:'Axé sur les Données', desc:'En cartographiant et en catégorisant les signalements, nous aidons les autorités à prioriser la maintenance.' },
         ].map(({ Icon, title, desc }) => (
           <div key={title} className="card" style={{ padding: '2.5rem' }}>
             <div style={{ background: 'var(--bg-primary)', width: '56px', height: '56px', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.5rem' }}>
@@ -48,14 +48,14 @@ const About = () => (
     <section className="section" style={{ background: 'var(--bg-secondary)' }}>
       <div className="container">
         <div className="section-header-center">
-          <h2 className="section-title">How CityCare Works</h2>
-          <p className="text-muted">Three simple steps from problem to resolution.</p>
+          <h2 className="section-title">Comment CityCare Fonctionne</h2>
+          <p className="text-muted">Trois étapes simples du problème à la résolution.</p>
         </div>
         <div className="grid grid-3">
           {[
-            { n:'1', Icon:Camera,      title:'Take a Photo',    desc:'Spot a pothole, broken lamp, or overflowing bin? Snap a quick photo to document the issue.' },
-            { n:'2', Icon:MapPin,      title:'Submit a Report', desc:'Open the report form, add location, category, and description. Done in under 60 seconds.' },
-            { n:'3', Icon:CheckCircle, title:'Track Resolution', desc:"Watch your report's progress in real time as the authorities verify and fix the issue." },
+            { n:'1', Icon:Camera,      title:'Prendre une Photo', desc:'Repérez un problème ? Prenez une photo rapide pour documenter l\'incident.' },
+            { n:'2', Icon:MapPin,      title:'Soumettre un Signalement', desc:'Ouvrez le formulaire, ajoutez le lieu et la catégorie. Fait en moins de 60 secondes.' },
+            { n:'3', Icon:CheckCircle, title:'Suivre la Résolution', desc:"Suivez l'avancement en temps réel pendant que les autorités corrigent le problème." },
           ].map(s => (
             <div key={s.n} className="card" style={{ textAlign: 'center', padding: '3rem 2rem' }}>
               <div style={{ fontSize: '2.5rem', fontWeight: 800, color: 'var(--accent)', opacity: 0.2, marginBottom: '0.5rem' }}>{s.n}</div>
@@ -72,10 +72,10 @@ const About = () => (
       <div className="container">
         <div className="grid grid-4" style={{ textAlign: 'center' }}>
           {[
-            { value:'125+', label:'Reports Submitted' },
-            { value:'3.2k', label:'Active Citizens' },
-            { value:'94%',  label:'Resolution Rate' },
-            { value:'12',   label:'Cities Covered' },
+            { value:'125+', label:'Signalements Envoyés' },
+            { value:'3.2k', label:'Citoyens Actifs' },
+            { value:'94%',  label:'Taux de Résolution' },
+            { value:'12',   label:'Villes Couvertes' },
           ].map(s => (
             <div key={s.label}>
               <span style={{ display:'block', fontSize:'3rem', fontWeight:800, color:'var(--accent)', marginBottom: '0.5rem' }}>{s.value}</span>
@@ -89,8 +89,8 @@ const About = () => (
     {/* ── Team ── */}
     <section className="section container">
       <div className="section-header-center">
-        <h2 className="section-title">Meet the Team</h2>
-        <p className="text-muted">Civic technologists passionate about open data and smarter cities.</p>
+        <h2 className="section-title">Rencontrez l'Équipe</h2>
+        <p className="text-muted">Des technologues civiques passionnés par les données ouvertes et les villes intelligentes.</p>
       </div>
       <div className="grid grid-2" style={{ maxWidth: 800, margin: '0 auto' }}>
         {TEAM.map(m => (

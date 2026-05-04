@@ -20,17 +20,17 @@ const OFFSETS = [
   [0.018, -0.015], [-0.006, 0.017],
 ];
 
-const CATEGORIES = ['All', 'Trash', 'Roads', 'Lighting', 'Water', 'Other'];
-const CAT_EMOJI = { Trash:'🗑️', Roads:'🛣️', Lighting:'💡', Water:'💧', Other:'📍' };
+const CATEGORIES = ['Tous', 'Déchets', 'Voirie', 'Éclairage', 'Eau', 'Autre'];
+const CAT_EMOJI = { Déchets:'🗑️', Voirie:'🛣️', Éclairage:'💡', Eau:'💧', Autre:'📍' };
 
 const statusClass = s => {
-  if (s === 'resolved')    return 'status-resolved';
-  if (s === 'in progress') return 'status-inprogress';
+  if (s === 'résolu')      return 'status-resolved';
+  if (s === 'en cours')    return 'status-inprogress';
   return 'status-pending';
 };
 
 const MapPage = ({ reports }) => {
-  const [filter, setFilter] = useState('All');
+  const [filter, setFilter] = useState('Tous');
 
   const mappedReports = useMemo(() =>
     reports.map((r, i) => ({
@@ -40,15 +40,15 @@ const MapPage = ({ reports }) => {
     })),
   [reports]);
 
-  const visible = filter === 'All'
+  const visible = filter === 'Tous'
     ? mappedReports
     : mappedReports.filter(r => r.category === filter);
 
   return (
     <div className="container section">
       <div className="page-header">
-        <h1 className="section-title">City Map</h1>
-        <p className="text-muted">Browse and filter reported issues across the city.</p>
+        <h1 className="section-title">Carte de la Ville</h1>
+        <p className="text-muted">Parcourez et filtrez les signalements à travers la ville.</p>
       </div>
 
       <div className="map-layout">
@@ -56,10 +56,10 @@ const MapPage = ({ reports }) => {
         <aside>
           <div className="card map-sidebar-card">
             <h3 className="sidebar-heading">
-              <Filter size={15} color="var(--accent)" /> Filters
+              <Filter size={15} color="var(--accent)" /> Filtres
             </h3>
 
-            <label className="filter-label">Category</label>
+            <label className="filter-label">Catégorie</label>
             <div className="filter-list">
               {CATEGORIES.map(cat => (
                 <button
@@ -71,7 +71,6 @@ const MapPage = ({ reports }) => {
                 </button>
               ))}
             </div>
-
           </div>
         </aside>
 
