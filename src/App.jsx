@@ -1,63 +1,47 @@
-import React, { useState } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import React, { useState } from 'react'
+import { Routes, Route, useLocation } from 'react-router-dom'
+import Sidebar from './components/Sidebar'
+import Header from './components/Header'
+import Dashboard from './pages/Dashboard'
+import MapView from './pages/MapView'
+import IssuesList from './pages/IssuesList'
+import Articles from './pages/Articles'
+import Analytics from './pages/Analytics'
+import Notifications from './pages/Notifications'
+import Profile from './pages/Profile'
 
-import Navbar      from './components/Navbar';
-import Footer      from './components/Footer';
-import ReportModal from './components/ReportModal';
-
-import Home          from './pages/Home';
-import MapPage       from './pages/MapPage';
-import TrackReport   from './pages/TrackReport';
-import About         from './pages/About';
-import Articles      from './pages/Articles';
-
-import { initialReports } from './data/mockData';
-import './index.css';
-
-function App() {
-  const [modalOpen, setModalOpen] = useState(false);
-  const [reports, setReports]     = useState(initialReports);
-
-  const openModal  = () => setModalOpen(true);
-  const closeModal = () => setModalOpen(false);
-
-  const addReport = newReport => setReports(prev => [newReport, ...prev]);
-
-  return (
-    <Router>
-      <div style={{ display:'flex', flexDirection:'column', minHeight:'100vh' }}>
-        <Navbar onOpenReport={openModal} />
-
-        <main style={{ flex:1 }}>
-          <Routes>
-            <Route path="/"              element={<Home         reports={reports} onOpenReport={openModal} />} />
-            <Route path="/map"           element={<MapPage      reports={reports} />} />
-            <Route path="/track"         element={<TrackReport  reports={reports} />} />
-            <Route path="/about"         element={<About />} />
-            <Route path="/articles"      element={<Articles />} />
-          </Routes>
-        </main>
-
-        <Footer />
-
-        <ReportModal
-          isOpen={modalOpen}
-          onClose={closeModal}
-          onSubmit={addReport}
-        />
-
-        <button
-          className="fab"
-          onClick={openModal}
-          aria-label="Report a problem"
-          id="fab-btn"
-          title="Report a problem"
-        >
-          +
-        </button>
-      </div>
-    </Router>
-  );
+const PAGE_TITLES = {
+  '/':              'Vue d\'ensemble',
+  '/map':           'Carte Nationale — Maroc',
+  '/issues':        'Gestion des Issues',
+  '/articles':      'Articles & Annonces',
+  '/analytics':     'Analytiques & Rapports',
+  '/notifications': 'Notifications & Paramètres',
+  '/profile':       'Profil Administrateur',
 }
 
-export default App;
+export default function App() {
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
+  const location = useLocation()
+  const title = PAGE_TITLES[location.pathname] || 'CityCare'
+
+  return (
+    <div className="flex h-screen overflow-hidden bg-[#FFF8EC]">
+      <Sidebar collapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed(p => !p)} />
+      <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
+        <Header title={title} />
+        <main className="flex-1 overflow-y-auto">
+          <Routes>
+            <Route path="/"              element={<Dashboard />} />
+            <Route path="/map"           element={<MapView />} />
+            <Route path="/issues"        element={<IssuesList />} />
+            <Route path="/articles"      element={<Articles />} />
+            <Route path="/analytics"     element={<Analytics />} />
+            <Route path="/notifications" element={<Notifications />} />
+            <Route path="/profile"       element={<Profile />} />
+          </Routes>
+        </main>
+      </div>
+    </div>
+  )
+}
